@@ -1,5 +1,5 @@
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import { streamText, tool, generateText } from 'ai';
+import { streamText, tool, convertToModelMessages, stepCountIs } from 'ai';
 import { z } from 'zod';
 
 // Allow streaming responses up to 30 seconds
@@ -11,7 +11,8 @@ const google = createGoogleGenerativeAI({
 
 export async function POST(req: Request) {
   try {
-    const { messages } = await req.json();
+    const { messages: rawMessages } = await req.json();
+    const messages = await convertToModelMessages(rawMessages);
 
     const result = await streamText({
       model: google('gemini-2.5-flash') as any,
@@ -31,6 +32,7 @@ COMMUNICATION RULES:
 - MULTIMODAL: If the user uploads an image, analyze it using your native vision capabilities. If they mention "voice", assume a transcription of their audio message.
 - SECRECY: Never mention "tools", "JSON", or "MCP". Simply provide "The reports show..." or "My sensors indicate..."`,
     messages,
+    stopWhen: stepCountIs(5),
     // @ts-ignore
     tools: {
       read_sensors: tool({
@@ -145,7 +147,7 @@ COMMUNICATION RULES:
     } as any
   });
 
-    return (result as any).toDataStreamResponse();
+    return (result as any).toUIMessageStreamResponse();
   } catch (error) {
     console.error("Chat API Error:", error);
     return new Response(JSON.stringify({ error: "KrishiAI is currently undergoing maintenance. Please try again in a moment." }), {

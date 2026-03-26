@@ -1,0 +1,30 @@
+type HttpChatTransportInitOptions<UI_MESSAGE extends UIMessage> = {
+    /**
+     * The API URL to be used for the chat transport.
+     * Defaults to '/api/chat'.
+     */
+    api?: string;
+    /**
+     * The credentials mode to be used for the fetch request.
+     * Possible values are: 'omit', 'same-origin', 'include'.
+     * Defaults to 'same-origin'.
+     */
+    credentials?: Resolvable<RequestCredentials>;
+    /**
+     * HTTP headers to be sent with the API request.
+     */
+    headers?: Resolvable<Record<string, string> | Headers>;
+    /**
+     * Extra body object to be sent with the API request.
+     * @example
+     * Send a `sessionId` to the API along with the messages.
+     * ```js
+     * useChat({
+     *   body: {
+     *     sessionId: '123',
+     *   }
+     * })
+     * ```
+     */
+    body?: Resolvable<object>;
+    /**

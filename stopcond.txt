@@ -1,0 +1,80 @@
+};
+
+type StopCondition<TOOLS extends ToolSet> = (options: {
+    steps: Array<StepResult<TOOLS>>;
+}) => PromiseLike<boolean> | boolean;
+declare function stepCountIs(stepCount: number): StopCondition<any>;
+declare function hasToolCall(toolName: string): StopCondition<any>;
+
+/**
+ * Common model information used across callback events.
+ */
+interface CallbackModelInfo {
+    /** The provider identifier (e.g., 'openai', 'anthropic'). */
+    readonly provider: string;
+    /** The specific model identifier (e.g., 'gpt-4o'). */
+    readonly modelId: string;
+}
+/**
+ * Event passed to the `onStart` callback.
+ *
+ * Called when the generation operation begins, before any LLM calls.
+ */
+interface OnStartEvent<TOOLS extends ToolSet = ToolSet, OUTPUT extends Output = Output, INCLUDE = {
+    requestBody?: boolean;
+    responseBody?: boolean;
+}> {
+    /** The model being used for generation. */
+    readonly model: CallbackModelInfo;
+    /** The system message(s) provided to the model. */
+    readonly system: string | SystemModelMessage | Array<SystemModelMessage> | undefined;
+    /** The prompt string or array of messages if using the prompt option. */
+    readonly prompt: string | Array<ModelMessage> | undefined;
+    /** The messages array if using the messages option. */
+    readonly messages: Array<ModelMessage> | undefined;
+    /** The tools available for this generation. */
+    readonly tools: TOOLS | undefined;
+    /** The tool choice strategy for this generation. */
+    readonly toolChoice: ToolChoice<NoInfer<TOOLS>> | undefined;
+    /** Limits which tools are available for the model to call. */
+    readonly activeTools: Array<keyof TOOLS> | undefined;
+    /** Maximum number of tokens to generate. */
+    readonly maxOutputTokens: number | undefined;
+    /** Sampling temperature for generation. */
+    readonly temperature: number | undefined;
+    /** Top-p (nucleus) sampling parameter. */
+    readonly topP: number | undefined;
+    /** Top-k sampling parameter. */
+    readonly topK: number | undefined;
+    /** Presence penalty for generation. */
+    readonly presencePenalty: number | undefined;
+    /** Frequency penalty for generation. */
+    readonly frequencyPenalty: number | undefined;
+    /** Sequences that will stop generation. */
+    readonly stopSequences: string[] | undefined;
+    /** Random seed for reproducible generation. */
+    readonly seed: number | undefined;
+    /** Maximum number of retries for failed requests. */
+    readonly maxRetries: number;
+    /**
+     * Timeout configuration for the generation.
+     * Can be a number (milliseconds) or an object with totalMs, stepMs, chunkMs.
+     */
+    readonly timeout: TimeoutConfiguration | undefined;
+    /** Additional HTTP headers sent with the request. */
+    readonly headers: Record<string, string | undefined> | undefined;
+    /** Additional provider-specific options. */
+    readonly providerOptions: ProviderOptions | undefined;
+    /**
+     * Condition(s) for stopping the generation.
+     * When the condition is an array, any of the conditions can be met to stop.
+     */
+    readonly stopWhen: StopCondition<TOOLS> | Array<StopCondition<TOOLS>> | undefined;
+    /** The output specification for structured outputs, if configured. */
+    readonly output: OUTPUT | undefined;
+    /** Abort signal for cancelling the operation. */
+    readonly abortSignal: AbortSignal | undefined;
+    /**
+     * Settings for controlling what data is included in step results.
+     */
+    readonly include: INCLUDE | undefined;

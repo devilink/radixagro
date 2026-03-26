@@ -288,8 +288,6 @@ export default function Home() {
       {/* Footer */}
       <footer className="px-6 md:px-12 py-8 flex flex-col md:flex-row items-center justify-between text-xs text-[var(--color-text-muted)] border-t border-[var(--color-border)] mt-12 gap-4 text-center md:text-left">
          <div className="font-[var(--font-syne)] font-bold text-lg text-[var(--color-leaf)]">KrishiAI</div>
-         <div>Built for the Assam College Startup Hackathon &middot; 2025</div>
-         <div className="flex items-center gap-1">Made with <span className="text-red-500 text-sm">♥️</span> for Indian farmers</div>
       </footer>
 
     </div>
