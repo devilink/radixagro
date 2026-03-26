@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from 'react';
-import WhatsAppChat from '@/components/WhatsAppChat';
+import dynamic from 'next/dynamic';
+const WhatsAppChat = dynamic(() => import('@/components/WhatsAppChat'), { ssr: false });
 import { FileText, ArrowRight, ArrowDown, Leaf, Droplet, Languages, ShieldCheck } from 'lucide-react';
 
 export default function Home() {

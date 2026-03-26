@@ -51,7 +51,7 @@ COMMUNICATION RULES:
             temperature_celcius: 28
           };
         },
-      }),
+      } as any),
       get_forecast: tool({
         description: 'Gets local weather forecast and rain alerts for irrigation planning.',
         parameters: z.object({
@@ -111,7 +111,7 @@ COMMUNICATION RULES:
             };
           }
         },
-      }),
+      } as any),
       get_price: tool({
         description: 'Gets the current market (Mandi) price for a specific crop to help farmers decide when/where to sell.',
         parameters: z.object({
@@ -127,7 +127,7 @@ COMMUNICATION RULES:
             best_mandi_nearby: "Guwahati City Mandi, approx 42km away"
           };
         },
-      }),
+      } as any),
       trigger_pump: tool({
         description: 'Turns the field irrigation water pump on or off.',
         parameters: z.object({
@@ -141,11 +141,11 @@ COMMUNICATION RULES:
             message: `Water pump has been successfully turned ${state}.`
           };
         }
-      })
-    }
+      } as any)
+    } as any
   });
 
-    return result.toTextStreamResponse();
+    return (result as any).toDataStreamResponse();
   } catch (error) {
     console.error("Chat API Error:", error);
     return new Response(JSON.stringify({ error: "KrishiAI is currently undergoing maintenance. Please try again in a moment." }), {

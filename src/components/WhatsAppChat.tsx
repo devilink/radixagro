@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { useChat, Message } from "ai/react";
+import { useChat } from "@ai-sdk/react";
 import { Send, Image as ImageIcon, CheckCheck, Microchip, CloudRain, ShieldCheck, Sprout, Mic, MoreVertical, Phone, Video, Droplet } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function WhatsAppChat() {
   const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
     api: "/api/chat",
-  });
+  } as any) as any;
   
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
@@ -37,8 +37,7 @@ export default function WhatsAppChat() {
     if (!input.trim() && !selectedFile) return;
 
     if (selectedFile) {
-      // @ts-ignore
-      handleSubmit(e, { experimental_attachments: [selectedFile] });
+      handleSubmit(e, { attachments: [selectedFile] });
       setSelectedFile(null);
       setPreviewUrl(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -92,7 +91,7 @@ export default function WhatsAppChat() {
           </div>
         </motion.div>
 
-        {messages.map((m: Message) => {
+        {messages.map((m: any) => {
           const isUser = m.role === "user";
           return (
             <motion.div 
