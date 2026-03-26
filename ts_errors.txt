@@ -1,0 +1,22 @@
+src/app/api/chat/route.ts(28,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ image_url, crop_type }: { image_url: any; crop_type: any; }) => Promise<{ disease: string; confidence: number; remedy: string; note: string; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(28,27): error TS7031: Binding element 'image_url' implicitly has an 'any' type.
+src/app/api/chat/route.ts(28,38): error TS7031: Binding element 'crop_type' implicitly has an 'any' type.
+src/app/api/chat/route.ts(46,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ field_id }: { field_id: any; }) => Promise<{ timestamp: string; moisture_level: string; status: string; nitrogen: string; phosphorus: string; potassium: string; temperature_celcius: number; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(46,27): error TS7031: Binding element 'field_id' implicitly has an 'any' type.
+src/app/api/chat/route.ts(67,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ location_name }: { location_name: any; }) => Promise<{ forecast_3_days: string; temperature_range: string; humidity: string; irrigation_recommendation: string; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(67,27): error TS7031: Binding element 'location_name' implicitly has an 'any' type.
+src/app/api/chat/route.ts(83,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ crop }: { crop: any; }) => Promise<{ crop: any; current_market_price_per_kg: string; trend: string; best_mandi_nearby: string; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(83,27): error TS7031: Binding element 'crop' implicitly has an 'any' type.
+src/app/api/chat/route.ts(99,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ state }: { state: any; }) => Promise<{ success: boolean; message: string; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(99,27): error TS7031: Binding element 'state' implicitly has an 'any' type.
+src/components/WhatsAppChat.tsx(4,34): error TS2307: Cannot find module 'ai/react' or its corresponding type declarations.

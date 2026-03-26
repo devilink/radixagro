@@ -1,0 +1,16 @@
+﻿src/app/api/chat/route.ts(41,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ field_id }: { field_id: string; }) => Promise<{ timestamp: string; moisture_level: string; status: string; nitrogen: string; phosphorus: string; potassium: string; temperature_celcius: number; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(62,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ location_name, lat, lon }: { location_name?: string; lat?: number; lon?: number; }) => Promise<{ location: any; forecast_24h: string; temperature_range: string; humidity: string; irrigation_recommendation: string; error?: undefined; forecast_3_days?: undefined; } | { ...; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(120,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ crop }: { crop: string; }) => Promise<{ crop: string; current_market_price_per_kg: string; trend: string; best_mandi_nearby: string; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(136,9): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type '({ state }: { state: "on" | "off"; }) => Promise<{ success: boolean; message: string; }>' is not assignable to type 'undefined'.
+src/app/api/chat/route.ts(148,19): error TS2551: Property 'toDataStreamResponse' does not exist on type 'StreamTextResult<{ read_sensors: Tool<{ field_id: string; }, { timestamp: string; moisture_level: string; status: string; nitrogen: string; phosphorus: string; potassium: string; temperature_celcius: number; }>; get_forecast: Tool<...>; get_price: Tool<...>; trigger_pump: Tool<...>; }, Output<...>>'. Did you mean 'toTextStreamResponse'?
+src/components/WhatsAppChat.tsx(4,34): error TS2307: Cannot find module 'ai/react' or its corresponding type declarations.
+src/components/WhatsAppChat.tsx(133,82): error TS7006: Parameter 'attachment' implicitly has an 'any' type.
+src/components/WhatsAppChat.tsx(133,94): error TS7006: Parameter 'idx' implicitly has an 'any' type.

@@ -1,0 +1,1 @@
+﻿src/app/api/chat/route.ts(17,7): error TS2741: Property 'defaultObjectGenerationMode' is missing in type 'LanguageModelV3' but required in type 'LanguageModelV1'.

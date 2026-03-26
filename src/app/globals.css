@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-syne: var(--font-syne), sans-serif;
+  
+  --color-soil: #3B2A14;
+  --color-leaf: #2D6A2F;
+  --color-leaf-light: #4CAF50;
+  --color-sun: #F4B942;
+  --color-sky: #E8F5E9;
+  --color-earth: #8B5E3C;
+  --color-mist: #F0F7F0;
+  --color-white: #FAFDF8;
+  --color-text: #1C2E1D;
+  --color-text-muted: #5A7A5C;
+  --color-border: rgba(44,104,46,0.15);
+  --color-accent: #F4B942;
+  --color-whatsapp: #25D366;
+}
+
+@layer utilities {
+  .bg-hero-pattern {
+    background-image: 
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(76,175,80,0.08) 0%, transparent 70%),
+      linear-gradient(180deg, var(--color-mist) 0%, var(--color-white) 100%);
+  }
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(rgba(44,106,46,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(44,106,46,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 80%);
+  }
+  .whatsapp-message-in {
+    animation: messageIn 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+  }
+  @keyframes messageIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
