@@ -33,9 +33,6 @@ export default function Home() {
             <FileText className="w-4 h-4 mr-2" />
             Pitch Deck PDF
           </a>
-          <button onClick={() => scrollTo('.ask-section')} className="px-5 py-2.5 text-sm font-medium text-white transition-all bg-[var(--color-leaf)] rounded-full hover:bg-[var(--color-soil)] hover:shadow-md hover:-translate-y-0.5">
-            Our Ask &rarr;
-          </button>
         </div>
       </nav>
 
@@ -240,41 +237,6 @@ export default function Home() {
          </div>
       </section>
 
-      {/* The Ask */}
-      <section className="ask-section py-32 px-6 text-center max-w-4xl mx-auto">
-         <span className="text-xs font-bold tracking-[0.15em] uppercase text-[var(--color-earth)] mb-4 block">Our Ask</span>
-         <h2 className="text-4xl md:text-5xl font-[var(--font-syne)] font-bold text-[var(--color-soil)] mb-8">Seed funding to prove the model</h2>
-         
-         <div className="text-7xl md:text-9xl font-black font-[var(--font-syne)] text-[var(--color-leaf)] tracking-tighter mb-8 drop-shadow-sm">
-           ₹8 Lakh
-         </div>
-
-         <p className="text-xl text-[var(--color-text-muted)] font-light max-w-2xl mx-auto mb-16">
-           To build a working pilot with 50 farmers in Jorhat district over 3 months — and show real, quantifiable yield improvement data.
-         </p>
-
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-           {[
-             { pct: '40%', use: 'IoT hardware (50 sensor kits)' },
-             { pct: '30%', use: 'AI API costs + server architecture' },
-             { pct: '20%', use: 'Field operations + farmer onboarding' },
-             { pct: '10%', use: 'Legal + misc buffer' }
-           ].map((ask, i) => (
-             <div key={i} className="p-6 rounded-2xl border border-[var(--color-border)] bg-white shadow-sm flex flex-col items-center justify-center">
-               <div className="text-3xl md:text-4xl font-black font-[var(--font-syne)] text-[var(--color-soil)] mb-3">{ask.pct}</div>
-               <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">{ask.use}</p>
-             </div>
-           ))}
-         </div>
-
-         <div className="mt-20 inline-flex flex-col items-center p-8 bg-[var(--color-mist)] rounded-3xl border border-green-200">
-           <span className="text-5xl mb-4">🇮🇳</span>
-           <p className="text-sm text-[var(--color-text-muted)]">
-             Target market: <strong className="text-[var(--color-soil)] text-base">2.3 crore farmers in Northeast India</strong><br/>
-             underserved, multilingual, and smartphone-ready today.
-           </p>
-         </div>
-      </section>
 
       {/* Final CTA */}
       <section className="py-20 px-6 text-center bg-[var(--color-leaf)] text-white m-4 rounded-[3rem]">

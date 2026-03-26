@@ -1,0 +1,25 @@
+type FileUIPart = {
+    type: 'file';
+    /**
+     * IANA media type of the file.
+     *
+     * @see https://www.iana.org/assignments/media-types/media-types.xhtml
+     */
+    mediaType: string;
+    /**
+     * Optional filename of the file.
+     */
+    filename?: string;
+    /**
+     * The URL of the file.
+     * It can either be a URL to a hosted file or a [Data URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs).
+     */
+    url: string;
+    /**
+     * The provider metadata.
+     */
+    providerMetadata?: ProviderMetadata;
+};
+/**
+ * A step boundary part of a message.
+ */
