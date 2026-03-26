@@ -15,16 +15,19 @@ export default function WhatsAppChat() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
 
   const isLoading = status === "submitted" || status === "streaming";
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
   };
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, isLoading]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -47,6 +50,7 @@ export default function WhatsAppChat() {
           text: input.trim() || "Please analyze this image of my crop.",
           files: [
             {
+              type: "file" as const,
               mediaType: selectedFile.type as any,
               url: base64,
             },
@@ -99,7 +103,7 @@ export default function WhatsAppChat() {
       </div>
 
       {/* Chat Messages Area */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 relative w-full bg-[#E5DDD5]"
+      <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 space-y-4 relative w-full bg-[#E5DDD5]"
            style={{
              backgroundImage: "url('https://api.dicebear.com/7.x/identicon/svg?seed=whatsapp&backgroundColor=e5ddd5&opacity=10')",
              backgroundRepeat: "repeat",
