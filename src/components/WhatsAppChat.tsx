@@ -34,7 +34,7 @@ export default function WhatsAppChat() {
 
   const handleCustomSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim() && !selectedFile) return;
+    if (!(input || '').trim() && !selectedFile) return;
 
     if (selectedFile) {
       handleSubmit(e, { attachments: [selectedFile] });
@@ -226,10 +226,10 @@ export default function WhatsAppChat() {
           />
           <button
             type="submit"
-            disabled={!input.trim() && !selectedFile}
+            disabled={!(input || '').trim() && !selectedFile}
             className="bg-[#128c7e] text-white p-2.5 rounded-full hover:bg-[#075e54] transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
           >
-            {(input.trim() || selectedFile) ? <Send className="w-5 h-5 -ml-0.5" /> : <Mic className="w-5 h-5 -ml-0.5" />}
+            {((input || '').trim() || selectedFile) ? <Send className="w-5 h-5 -ml-0.5" /> : <Mic className="w-5 h-5 -ml-0.5" />}
           </button>
         </form>
       </div>
